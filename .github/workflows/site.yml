@@ -1,0 +1,62 @@
+# The source of the site is on the branch "source". This builds it and puts the
+# finished pages on "main", which GitHub shows at https://soumyakantabera.github.io
+name: Publish the site
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Take the newest texts and documents from myprojects
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: source
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Get myprojects
+        if: inputs.refresh
+        uses: actions/checkout@v6
+        with:
+          repository: soumyakantabera/myprojects
+          path: .myprojects
+      - name: Refresh texts and documents
+        if: inputs.refresh
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          npm run sync -- .myprojects
+          rm -rf .myprojects
+          git add public/docs src/content
+          git diff --cached --quiet || (git commit -m "Refresh texts and documents from myprojects" && git push)
+
+      - run: npm run build
+      - name: Put the finished pages on main
+        run: |
+          git fetch --depth 1 origin main
+          git worktree add --detach .site FETCH_HEAD
+          find .site -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md ! -name .nojekyll -exec rm -rf {} +
+          cp -r dist/. .site/
+          cd .site
+          git add -A
+          git diff --cached --quiet || (git commit -m "Publish the site" && git push origin HEAD:main)
