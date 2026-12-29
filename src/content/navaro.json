@@ -1,0 +1,262 @@
+{
+ "folder": "project-navaro-fpa-etl",
+ "workbook": "excel/navaro_fpa_pack.xlsx",
+ "intro": "<p>Navaro Casa is a made-up company in Milan. It makes detergents and personal care products, buys in some accessories, and sells to supermarkets, wholesalers and online shops. From January to September 2026 it made EBITDA of EUR 3.15m, against a budget of EUR 4.44m. This EBITDA is approximate, because production overheads are counted at standard cost.</p>\n<p>In this project I explain the difference of EUR 1.29m, and check whether there is enough cash for December. One command prepares everything, from the source files to the Excel workbook and its tests.</p>",
+ "sections": [
+  {
+   "title": "One command for the month-end report",
+   "html": "<p>Every month, someone exports sales, operations and budget, corrects them in Excel and prepares the report. This takes about three hours (an estimate), and some errors still get through. The <a href=\"https://github.com/soumyakantabera/myprojects/blob/main/project-navaro-fpa-etl/reports/docs/requirements.md\" target=\"_blank\" rel=\"noopener\">requirements</a> describe the process today and the new one.</p>\n<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 1\"><table>\n<thead>\n<tr>\n<th>Step</th>\n<th>By hand</th>\n<th>In the project</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Clean the files</td>\n<td>Correct dates, commas and customer codes in Excel</td>\n<td><code>python run_all.py</code> does it, and writes every correction in a log</td>\n</tr>\n<tr>\n<td>Find the duplicates</td>\n<td>Look for identical lines</td>\n<td>Clean first, then compare invoice number and product</td>\n</tr>\n<tr>\n<td>Lines without a product code</td>\n<td>Delete or guess</td>\n<td>Set aside in a list for the sales team, and not deleted</td>\n</tr>\n<tr>\n<td>Agree the totals</td>\n<td>Compare them one by one</td>\n<td>The source file equals the clean data plus the rows taken out, to the cent</td>\n</tr>\n<tr>\n<td>Check the documents</td>\n<td>Read each figure again</td>\n<td>A script compares them with the data</td>\n</tr>\n</tbody></table></div>\n<p>The command takes about 12 seconds. It creates the data, the database, the workbook, the process maps and the documents in <code>reports/docs</code>, and runs 12 acceptance tests. Each test is linked to a written requirement.</p>"
+  },
+  {
+   "title": "The documents are tested too",
+   "html": "<p><code>src/check_project.py</code> builds the whole project again in temporary folders, with different time zones, languages and folder names. The results must always be the same. It then opens the one-pagers, the brochure, the presentation and this page, and compares their euro amounts and percentages with the data. It stops at a figure that is not in the results. It does not check that each sentence uses the right figure, so a person still has to read the text.</p>"
+  },
+  {
+   "title": "Discounts, duplicates and open points",
+   "html": "<p><strong>Discounts.</strong> The usual analysis of price, volume and mix by product family shows that lower prices cost EUR 403k. By product and sales channel, the discounts to supermarkets alone cost EUR 598k. The growth of online shops, where prices are higher, was hiding part of the cost.</p>\n<p><strong>Duplicates.</strong> There are 101 duplicated lines, worth EUR 290k. Only 53 are exact copies. The other 48 look like different lines until the data is clean.</p>\n<p><strong>Closing list.</strong> The workbook has a calendar for the month-end closing and ten controls, each with a person who prepares and a person who reviews. Three controls are still open: 41 lines to correct at the source, a possible write-down of the slow products, and the invoices that are more than 60 days late.</p>"
+  },
+  {
+   "title": "Main findings",
+   "html": "<p>Every month closed below budget, and from July the gap grew faster. In that month the price of surfactant, the main raw material, rose by 14%. That cost EUR 309k in three months.</p>\n<p>Supermarkets received an average discount of 26.6%, and the budget had 24%. This is the largest single cause of the gap.</p>\n<p>Three products out of 30 make up 72% of the missing revenue. The company kept making and buying them as before, so in a year their stock went from EUR 198k to EUR 761k. If sales stay at this level, it takes about 23 months to sell it.</p>\n<p>In my cash forecast, December ends at EUR 533k, and the minimum is EUR 1.00m. The extra month of salary, the VAT advance and a loan repayment all come in that month. In January cash is above the minimum again.</p>"
+  },
+  {
+   "title": "Method",
+   "html": "<p>The cash forecast uses Italian payment dates, including the extra month of salary in December [2] and the VAT advance [1].</p>\n<p>The sales file has 20,370 lines. I put errors in it on purpose, the kind found in Italian exports: two date formats, decimal commas, customer codes written in different ways, lines exported twice and lines without a product code. The business problems (discounts, slow products, the raw material) are on purpose too, to test whether the analysis finds them.</p>\n<p>I set aside the 41 lines without a product code, worth EUR 117k, so they are not in the figures. Of these, EUR 43k belongs to 2026, so the real gap in revenue is a little smaller.</p>",
+   "steps": [
+    [
+     "Sales, operations, budget"
+    ],
+    [
+     "Python: read and clean"
+    ],
+    [
+     "Lines set aside",
+     "SQLite"
+    ],
+    [
+     "SQL: margins, variances, stock"
+    ],
+    [
+     "Excel workbook and checks",
+     "Power BI report"
+    ]
+   ]
+  },
+  {
+   "title": "Limitations",
+   "html": "<p>The workbook was tested in Excel on 27 December 2026, and its nine checks say OK. On 29 December its default font was changed, with the same values and formulas. The Power BI report was tested in Power BI Desktop on the same day, and the Word and PowerPoint files were opened on Windows. Their texts were changed on 28 December, and the new versions were opened in the online version of Microsoft Office. The Power BI formulas also give the same results in Python. The product filter on the Sales page was tested with Laundry only. The Python scripts were run on Windows too, with Excel instead of LibreOffice, and gave the same figures.</p>\n<p>EBITDA is approximate, because production overheads are counted at standard cost. All the extra production cost goes into the profit of this year, but stock grew by EUR 1.06m, so part of that cost could belong in stock. Salaries follow the commerce contract, with 14 monthly payments [2]. The contract of the chemical industry has 13, so July would change, but December would not. The cash forecast depends on my assumptions about payment times, purchases and tax, all listed in the workbook. The run time was measured on a Linux computer on 28 December 2026.</p>\n<p>The company and all its figures are made up.</p>"
+  },
+  {
+   "title": "References",
+   "html": "<ol>\n<li>Guarasci, G. (2025, 27 December). <a href=\"https://www.informazionefiscale.it/Calcolo-acconto-IVA-metodo-storico\" target=\"_blank\" rel=\"noopener\">Calcolo e scadenza dell&#39;acconto IVA 2025</a>. Informazione Fiscale, with reference to Agenzia delle Entrate, Resolution 157/E of 23 December 2004.</li>\n<li>Confcommercio. <a href=\"https://www.confcommercio.it/approfondimenti/contratto-nazionale-commercio-terziario\" target=\"_blank\" rel=\"noopener\">CCNL Commercio: Contratto Collettivo Nazionale di Lavoro</a> (Terziario, Distribuzione e Servizi).</li>\n</ol>"
+  }
+ ],
+ "docs": [
+  {
+   "label": "One-pager",
+   "pages": [
+    {
+     "src": "docs/navaro/one_pager-1.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/navaro/Navaro_One_Pager.pdf"
+  },
+  {
+   "label": "Brochure",
+   "pages": [
+    {
+     "src": "docs/navaro/brochure-1.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/navaro/brochure-2.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/navaro/brochure-3.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/navaro/brochure-4.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/navaro/brochure-5.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/navaro/Navaro_Brochure.pdf"
+  },
+  {
+   "label": "Slides",
+   "pages": [
+    {
+     "src": "docs/navaro/deck-1.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-2.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-3.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-4.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-5.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-6.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-7.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-8.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-9.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-10.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-11.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-12.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-13.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-14.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-15.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-16.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-17.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-18.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-19.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-20.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-21.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-22.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/navaro/deck-23.webp",
+     "w": 1300,
+     "h": 731
+    }
+   ],
+   "open": "docs/navaro/Navaro_Deck.pdf"
+  },
+  {
+   "label": "Power BI",
+   "pages": [
+    {
+     "src": "docs/navaro/power_bi_1_summary.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/navaro/power_bi_2_sales.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/navaro/power_bi_3_production_and_margin.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/navaro/power_bi_4_stock_and_customers.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/navaro/power_bi_5_data_quality.webp",
+     "w": 1089,
+     "h": 612
+    }
+   ],
+   "open": "docs/navaro/power_bi_1_summary.webp"
+  },
+  {
+   "label": "Excel",
+   "pages": [
+    {
+     "src": "docs/navaro/checks_sheet.webp",
+     "w": 700,
+     "h": 311
+    }
+   ],
+   "open": "https://github.com/soumyakantabera/myprojects/raw/main/project-navaro-fpa-etl/excel/navaro_fpa_pack.xlsx",
+   "download": true
+  }
+ ]
+}

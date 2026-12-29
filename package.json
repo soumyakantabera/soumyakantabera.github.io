@@ -1,0 +1,25 @@
+{
+  "name": "soumyakanta-bera-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "sync": "node scripts/sync.mjs",
+    "readme": "vite build --ssr scripts/readme.jsx --outDir .ssr && node .ssr/readme.js && rm -rf .ssr"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "marked": "^18.4.5",
+    "opentype.js": "^2.0.2",
+    "sharp": "^0.35.6",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,217 @@
+{
+ "folder": "project-listed-company-model",
+ "workbook": "excel/Interpump_Model.xlsx",
+ "intro": "<p>Interpump Group makes high-pressure pumps and hydraulic parts and is listed in Milan. Can it carry its debt, how does it compare with five peers, and what is a share worth?</p>\n<p>The debt is easy to carry: 0.6 times EBITDA at the end of 2025, or 0.8 with the EUR 85.0m it has promised to pay for shares in subsidiaries. Interpump also has the highest margin of the six companies. My forecast gives EUR 31.0 per share, and the multiples of the peers give EUR 47 to 54. The price was EUR 41.54 on 23 December 2026.</p>",
+ "sections": [
+  {
+   "title": "One model, calculated twice",
+   "html": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 1\"><table>\n<thead>\n<tr>\n<th>Task</th>\n<th>By hand</th>\n<th>In the model</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Try another scenario</td>\n<td>Type 50 assumptions again (ten drivers for five years)</td>\n<td>Change one cell on the <code>Control</code> sheet</td>\n</tr>\n<tr>\n<td>Check the typed accounts</td>\n<td>Read each number again</td>\n<td>Eleven totals for three years are compared with the printed reports</td>\n</tr>\n<tr>\n<td>Review the formulas</td>\n<td>Follow them one by one</td>\n<td>Python calculates 32 results again from the typed numbers, in less than a second</td>\n</tr>\n<tr>\n<td>Find a source</td>\n<td>Search in the report</td>\n<td>Every number on the <code>Data</code> sheet has its page</td>\n</tr>\n</tbody></table></div>\n<p>The second column describes the usual manual work, and I have not measured it.</p>"
+  },
+  {
+   "title": "Notes on the valuation",
+   "html": "<p><strong>The risk of Italy.</strong> The Italian ten-year bond paid 4.5% in November 2026 [8]. Part of that is the risk of Italy, which is also in the risk premium [7]. I take it off the bond yield, so that it is not counted twice. The cost of capital goes from about 11.2% to 9.6%, and the value from EUR 25.8 to EUR 31.0 per share. Interpump used 9.12% in its own impairment test [1].</p>\n<p><strong>Two values that do not agree.</strong> My DCF values the company at 6.8 times EBITDA after 2030, and today it costs 10.4 times. To be worth the median multiple of the peers in 2030, 11.8 times, its cash would have to grow by 5.1% a year from then on. The model uses 2%, the inflation target of the ECB.</p>\n<p><strong>Inventory and sales.</strong> I also use the idea of my <a href=\"../thesis/\">thesis</a>, in a simple form: inventory growth minus sales growth. For Interpump it was +7.8 points in 2024 and -2.7 in 2025, below the limit of 10 points. The thesis also compares each company with similar ones, and the model does not.</p>\n<p><strong>Forecast and results.</strong> The <code>Results_Check</code> sheet is ready for the 2026 results. My forecast is revenue of EUR 2,133m, EBITDA of EUR 471m and net debt of EUR 96m. When Interpump publishes its figures, they can be typed in and compared.</p>"
+  },
+  {
+   "title": "Main figures",
+   "html": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 2\"><table>\n<thead>\n<tr>\n<th>EUR million</th>\n<th>2023</th>\n<th>2024</th>\n<th>2025</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Revenue</td>\n<td>2,240.0</td>\n<td>2,078.4</td>\n<td>2,070.7</td>\n</tr>\n<tr>\n<td>EBITDA</td>\n<td>536.7</td>\n<td>456.6</td>\n<td>462.0</td>\n</tr>\n<tr>\n<td>Net profit</td>\n<td>277.5</td>\n<td>228.5</td>\n<td>209.7</td>\n</tr>\n<tr>\n<td>Net debt</td>\n<td>486.5</td>\n<td>409.0</td>\n<td>291.1</td>\n</tr>\n</tbody></table></div>\n<p>Source: Interpump [1, 2].</p>\n<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 3\"><table>\n<thead>\n<tr>\n<th>Company</th>\n<th>EBITDA margin</th>\n<th>Sales growth a year, 2023 to 2025</th>\n<th>EV/EBITDA</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Interpump</td>\n<td>22.3%</td>\n<td>-3.9%</td>\n<td>10.4</td>\n</tr>\n<tr>\n<td>Alfa Laval</td>\n<td>20.5%</td>\n<td>+4.7%</td>\n<td>16.8</td>\n</tr>\n<tr>\n<td>Aalberts</td>\n<td>17.1%</td>\n<td>-3.6%</td>\n<td>10.3</td>\n</tr>\n<tr>\n<td>Sulzer</td>\n<td>15.6%</td>\n<td>+4.1%</td>\n<td>11.8</td>\n</tr>\n<tr>\n<td>GEA</td>\n<td>15.6%</td>\n<td>+1.1%</td>\n<td>13.3</td>\n</tr>\n<tr>\n<td>Bucher</td>\n<td>12.8%</td>\n<td>-9.7%</td>\n<td>7.7</td>\n</tr>\n</tbody></table></div>\n<p>Reported EBITDA, with one-off items included [5]. Prices of 23 December 2026 [6].</p>\n<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 4\"><table>\n<thead>\n<tr>\n<th>Scenario</th>\n<th>EBITDA 2030, EUR million</th>\n<th>Value per share, EUR</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Upside</td>\n<td>591</td>\n<td>32.2</td>\n</tr>\n<tr>\n<td>Base</td>\n<td>553</td>\n<td>31.0</td>\n</tr>\n<tr>\n<td>Downside</td>\n<td>445</td>\n<td>25.6</td>\n</tr>\n</tbody></table></div>"
+  },
+  {
+   "title": "Method",
+   "html": "<p>The addresses of all the documents are on the <code>Sources</code> sheet.</p>\n<p><strong>Valuation date.</strong> The last accounts are those of 2025, so the model values the company at the end of 2025. It then moves the value to 23 December 2026 at the cost of equity, because the price is of that day. The cash of 2026 stays inside this value. The Python check also values the company from the end of 2026, with the forecast net debt of that date. That gives EUR 30.6, and the model gives EUR 30.7 after the 2026 dividend.</p>\n<p><strong>Scenarios.</strong> They leave out acquisitions, because the model has no cost for them. The upside grows one point more a year than the base. The company target of EUR 2.5bn in 2028 includes acquisitions [3].</p>\n<p><strong>Beta.</strong> I use the average of 210 European machinery companies [7], adjusted to the debt of Interpump.</p>",
+   "steps": [
+    [
+     "Annual reports",
+     "Prices, ECB, Damodaran"
+    ],
+    [
+     "Excel: Data"
+    ],
+    [
+     "Eleven totals against the report"
+    ],
+    [
+     "Accounts and peers"
+    ],
+    [
+     "Forecast, three scenarios"
+    ],
+    [
+     "Value per share"
+    ],
+    [
+     "Python: second calculation"
+    ]
+   ]
+  },
+  {
+   "title": "Limitations",
+   "html": "<ul>\n<li>The assumptions of the forecast are mine. The reason for each one is on the <code>Forecast</code> sheet.</li>\n<li>I left new acquisitions and share buybacks out of the forecast, so net debt falls faster than it really does. My forecast is EUR 96m at the end of 2026, and the company had EUR 276m in September 2026 [4].</li>\n<li>The number of shares is the one at the end of 2025, before the buybacks of 2026.</li>\n<li>I do not take the dividends paid in 2026 off the value per share, so it is a little too high.</li>\n<li>The workbook and the Power Query file were tested in Excel on 27 December 2026, and the workbook again on 28 December, after the last changes. The macro was tested from start to end on Windows: it finds Python, runs the check and refreshes the <code>Checks</code> sheet. All 32 results agree. If Python is missing, it stops with a message.</li>\n<li>The template of the workbook was generated with an AI assistant.</li>\n</ul>\n<p>I made this project as an exercise. It is not investment advice.</p>"
+  },
+  {
+   "title": "References",
+   "html": "<ol>\n<li>Interpump Group S.p.A. (2026). Annual Financial Report 2025. <a href=\"https://interpumpgroup.it/sites/default/files/documents/ip_annual_report_2025_30_april_2026.pdf\" target=\"_blank\" rel=\"noopener\">https://interpumpgroup.it/sites/default/files/documents/ip_annual_report_2025_30_april_2026.pdf</a></li>\n<li>Interpump Group S.p.A. (2024). Annual Financial Report at 31 December 2023. <a href=\"https://www.interpumpgroup.it/sites/default/files/documents/ip_annual_report_2023_15_april_2024.pdf\" target=\"_blank\" rel=\"noopener\">https://www.interpumpgroup.it/sites/default/files/documents/ip_annual_report_2023_15_april_2024.pdf</a></li>\n<li>Interpump Group S.p.A. (2026, 20 March). Approval of the 2025 consolidated financial statements, with the 2028 targets. <a href=\"https://www.interpumpgroup.it/sites/default/files/documents/ip_2025_financial_results_20_march_2026.pdf\" target=\"_blank\" rel=\"noopener\">https://www.interpumpgroup.it/sites/default/files/documents/ip_2025_financial_results_20_march_2026.pdf</a></li>\n<li>Interpump Group S.p.A. (2026, 13 November). Third quarter 2026 results. <a href=\"https://www.interpumpgroup.it/sites/default/files/documents/ip_2026_3q_presentation.pdf\" target=\"_blank\" rel=\"noopener\">https://www.interpumpgroup.it/sites/default/files/documents/ip_2026_3q_presentation.pdf</a></li>\n<li>Annual reports 2025 of Bucher Industries, Alfa Laval, GEA Group, Aalberts and Sulzer. Addresses and pages are in the Sources sheet of the workbook.</li>\n<li>Closing prices of 23 December 2026 from Borsa Italiana, SIX Swiss Exchange, Xetra and Euronext. Alfa Laval from Swedbank Aktiellt.</li>\n<li>Damodaran, A. (2026, January). Country risk premiums, and betas by industry for Western Europe. NYU Stern. <a href=\"https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html\" target=\"_blank\" rel=\"noopener\">https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html</a></li>\n<li>European Central Bank. Long-term interest rate for Italy, November 2026. <a href=\"https://data.ecb.europa.eu/data/datasets/IRS\" target=\"_blank\" rel=\"noopener\">https://data.ecb.europa.eu/data/datasets/IRS</a></li>\n</ol>"
+  }
+ ],
+ "docs": [
+  {
+   "label": "One-pager",
+   "pages": [
+    {
+     "src": "docs/interpump/one_pager-1.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/interpump/Interpump_One_Pager.pdf"
+  },
+  {
+   "label": "Brochure",
+   "pages": [
+    {
+     "src": "docs/interpump/brochure-1.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/interpump/brochure-2.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/interpump/brochure-3.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/interpump/brochure-4.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/interpump/brochure-5.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/interpump/Interpump_Brochure.pdf"
+  },
+  {
+   "label": "Slides",
+   "pages": [
+    {
+     "src": "docs/interpump/deck-1.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-2.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-3.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-4.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-5.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-6.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-7.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-8.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-9.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-10.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-11.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-12.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-13.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-14.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-15.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-16.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-17.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-18.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/interpump/deck-19.webp",
+     "w": 1300,
+     "h": 731
+    }
+   ],
+   "open": "docs/interpump/Interpump_Deck.pdf"
+  },
+  {
+   "label": "Excel",
+   "pages": [
+    {
+     "src": "docs/interpump/control_sheet.webp",
+     "w": 985,
+     "h": 517
+    },
+    {
+     "src": "docs/interpump/checks_sheet.webp",
+     "w": 1300,
+     "h": 542
+    }
+   ],
+   "open": "https://github.com/soumyakantabera/myprojects/raw/main/project-listed-company-model/excel/Interpump_Model.xlsx",
+   "download": true
+  }
+ ]
+}

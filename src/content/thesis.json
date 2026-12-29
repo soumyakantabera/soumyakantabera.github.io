@@ -1,0 +1,54 @@
+{
+ "folder": "project-thesis-inventory-margins",
+ "workbook": null,
+ "intro": "<p>When a company&#39;s inventory grows faster than its sales, and more than at similar companies, do its margin, cash flow and share return decline? This is the question of my master&#39;s thesis at the University of Florence (2025/2026, supervisor Prof. Alessandro Giannozzi).</p>",
+ "sections": [
+  {
+   "title": "Main findings",
+   "html": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 1\"><table>\n<thead>\n<tr>\n<th>Hypothesis: when the signal is high</th>\n<th>Result</th>\n<th>Main figure</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>H1: gross margin declines the following year</td>\n<td>Supported, small effect</td>\n<td>-0.24 points when the signal rises by one standard deviation, p-value 0.0135</td>\n</tr>\n<tr>\n<td>H2: operating cash flow is weaker that same year</td>\n<td>Supported</td>\n<td>-1.87 points of operating cash margin, also for one standard deviation</td>\n</tr>\n<tr>\n<td>H3: shares return less than peers over 12 months</td>\n<td>Supported in part</td>\n<td>-4.7% a year with equal weights, not significant when weighted by company size</td>\n</tr>\n<tr>\n<td>H4: a large margin decline is more likely</td>\n<td>Supported</td>\n<td>A large decline in 17.1% of cases with three or four warning flags, and in 12.6% with no flag or one</td>\n</tr>\n<tr>\n<td>Extension: semiconductors and apparel react most</td>\n<td>Rejected</td>\n<td>0 of 13 tests significant</td>\n</tr>\n</tbody></table></div>"
+  },
+  {
+   "title": "A first result that did not hold",
+   "html": "<p>The first phase of the research found a strong effect in semiconductors, but with only six companies. With 15 companies the effect was about nine times smaller, and none of the 13 tests was significant. I rejected the hypothesis and reported it in the thesis.</p>"
+  },
+  {
+   "title": "Method",
+   "html": "<ol>\n<li>Sample: 297 large companies from US and European indices. 279 of them met the size and data criteria, with 3,055 company-years.</li>\n<li>Signal: inventory growth minus sales growth, compared with similar companies in the same year.</li>\n<li>Test: panel regressions with company and year fixed effects.</li>\n<li>Check: 17 versions of the main test, and placebo tests.</li>\n</ol>"
+  },
+  {
+   "title": "Limitations",
+   "html": "<ul>\n<li>The H1 result comes mainly from the European companies. For the US companies alone it is not significant.</li>\n<li>H1 narrowly misses the corrected threshold for four tests (p-value 0.0135 against 0.0125).</li>\n<li>Companies that failed or were delisted are not in the sample, so the actual risk is probably higher.</li>\n<li>The data is annual. Quarterly data could show the problem earlier.</li>\n<li>The results show prediction, not cause.</li>\n<li>The accounts come from FactSet, which needs a licence. For this reason the data is not in this repository, and the calculation cannot be repeated from here.</li>\n</ul>"
+  },
+  {
+   "title": "The same idea in the other projects",
+   "html": "<ul>\n<li><a href=\"../interpump/\">Interpump</a>: the model compares inventory growth with sales growth, in a simple form without the comparison with peers.</li>\n<li><a href=\"../navaro/\">Navaro Casa</a>: in this made-up company, the stock of three slow products goes from EUR 198k to EUR 761k in a year, while they sell less.</li>\n</ul>"
+  },
+  {
+   "title": "References",
+   "html": "<ul>\n<li>Bera, S. (2026). Inventory Buildup as an Early-Warning Signal: Working-Capital Overhang, Margin Compression, and the Limits of a Sector Signal. SSRN. <a href=\"https://doi.org/10.2139/ssrn.7082778\" target=\"_blank\" rel=\"noopener\">doi.org/10.2139/ssrn.7082778</a></li>\n</ul>"
+  }
+ ],
+ "docs": [
+  {
+   "label": "Brochure",
+   "pages": [
+    {
+     "src": "docs/thesis/brochure-1.webp",
+     "w": 1300,
+     "h": 919
+    },
+    {
+     "src": "docs/thesis/brochure-2.webp",
+     "w": 1300,
+     "h": 919
+    },
+    {
+     "src": "docs/thesis/brochure-3.webp",
+     "w": 1300,
+     "h": 919
+    }
+   ],
+   "open": "docs/thesis/Thesis_Brochure.pdf"
+  }
+ ]
+}

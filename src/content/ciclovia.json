@@ -1,0 +1,234 @@
+{
+ "folder": "project-ciclovia-etl-kpi",
+ "workbook": null,
+ "intro": "<p>Ciclovia is a made-up bike retailer with six shops in Lombardy and a web shop. The tills, the web shop and the weather data come in different formats and do not agree with each other. I use Python and SQL to turn them into one set of figures by shop, channel and product. One command does all the work, and stops if a check fails.</p>",
+ "sections": [
+  {
+   "title": "The monthly work, step by step",
+   "html": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 1\"><table>\n<thead>\n<tr>\n<th>Step by hand</th>\n<th>Minutes a month</th>\n<th>In the project</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Export the till data and open it in Excel</td>\n<td>15</td>\n<td>Save the exports in the folder (2 minutes)</td>\n</tr>\n<tr>\n<td>Correct dates, decimal commas and shop codes, delete duplicates</td>\n<td>40</td>\n<td><code>python run_all.py</code> (seconds)</td>\n</tr>\n<tr>\n<td>Export the web orders, delete test and cancelled orders, convert the times</td>\n<td>35</td>\n<td>The same command</td>\n</tr>\n<tr>\n<td>Copy the daily rain for five cities</td>\n<td>25</td>\n<td>The same command</td>\n</tr>\n<tr>\n<td>Combine shops and web shop, compare with the year before</td>\n<td>40</td>\n<td>The same command</td>\n</tr>\n<tr>\n<td>Compare the totals with the two systems</td>\n<td>25</td>\n<td>Read the result of the 12 checks (3 minutes), then refresh Power BI and review the list of exceptions (10 minutes)</td>\n</tr>\n<tr>\n<td><strong>Total</strong></td>\n<td><strong>180</strong></td>\n<td><strong>About 15</strong></td>\n</tr>\n</tbody></table></div>\n<p>These minutes are estimates, explained in the <a href=\"https://github.com/soumyakantabera/myprojects/blob/main/project-ciclovia-etl-kpi/reports/docs/as_is_to_be.md\" target=\"_blank\" rel=\"noopener\">process document</a>. Only the run was measured: two years of data take about two seconds.</p>\n<p>The limits for a rainy day, a comparable month or an unusual result are all in <code>src/config.py</code>, and Python and SQL read the same values. A row that cannot be read goes to a separate list, with the reason. If one check fails, the old tables for Power BI stay as they are.</p>"
+  },
+  {
+   "title": "Rain, weak days and missing data",
+   "html": "<p><strong>Effect of rain.</strong> With a simple average, shop sales were 8% lower on rainy days in 2024 and 14% lower in 2025. The comparison is misleading, because the rainy days fell in different months. When I compare rainy and dry days of the same shop, month and weekday, the effect is 13% and 14%. The rain effect is part of the made-up data, so this shows only that the method works.</p>\n<p><strong>Weak days.</strong> In two years, 26 shop days sold less than half of their normal level. A public holiday explains 17 of them and rain explains 8. One has no explanation in the data: Monza, Saturday 7 June 2025, at 35% of a normal Saturday. The sales data does not show the reason, so I would ask the shop.</p>\n<p><strong>Missing data.</strong> I removed a whole month of sales as a test, and the first checks still passed. So I added a check that stops the run if a month is missing, or if too many rows cannot be read.</p>\n<p><strong>Average basket.</strong> The till files count a receipt once for each product category in it, so the real number of receipts is not known. So the report shows sales per category purchase, and I do not call it an average basket.</p>"
+  },
+  {
+   "title": "Main findings",
+   "html": "<p>Net sales went from EUR 12.33m to EUR 12.97m, up 5.2%. The six shops together grew by 4.4%, or 5.0% like-for-like, and five of them grew. Como declined by 4.1%, and it was below the year before in 10 months out of 12.</p>\n<p>The web shop grew by 10.6%, but it earns less than the shops. Its gross margin is 29%, against 37% in the shops, and customers return about 10% of what they buy. E-bike sales rose by 10.9%, and traditional bikes fell by 3.2%. E-bikes have the lowest margin in percent, 26%, but they brought EUR 143k of the EUR 217k of additional gross profit.</p>"
+  },
+  {
+   "title": "Method",
+   "html": "<p><strong>Data cleaning.</strong> The till files had Italian dates and decimals, 144 duplicated rows, shop codes written in different ways and one amount that I could not read. The web shop file had 60 duplicated orders, 40 test orders and 1,066 orders on the wrong day, because the times were in UTC. Refunds are counted on the day they are made, and the returned goods go back to stock.</p>",
+   "steps": [
+    [
+     "Till files, web orders",
+     "Daily weather"
+    ],
+    [
+     "Python: read and clean"
+    ],
+    [
+     "SQLite"
+    ],
+    [
+     "Twelve checks"
+    ],
+    [
+     "SQL: metrics"
+    ],
+    [
+     "Dashboard and tables"
+    ]
+   ]
+  },
+  {
+   "title": "Limitations",
+   "html": "<p>The Power BI report was tested in Power BI Desktop on 27 December 2026, and its figures match the dashboard. Two measures (Category Purchases and Sales per Category Purchase) were changed later and tested on 28 December.</p>\n<p>In the saved weather data, Bergamo and Como use the weather of Milan. On 27 December 2026 the scripts were also run on Windows with live weather, and all 12 checks and 18 tests passed. I generated the sales of all six shops with the rain of Milan. With the weather of their own city, the measured rain effect in 2025 is therefore a little smaller, 13.1% instead of 13.7%, and one more weak day has no explanation (Como, 2 January 2025). The documents use the saved weather. The hours saved in <code>reports/docs</code> are estimates, not measured.</p>\n<p>The company and its sales are made up. I put the decline in Como and the weak Saturday in Monza in the data on purpose, to test whether the analysis finds them. The weather is real and comes from Open-Meteo.</p>"
+  },
+  {
+   "title": "References",
+   "html": "<ol>\n<li>Zippenfenig, P. (2023). Open-Meteo.com Weather API [Computer software]. Zenodo. <a href=\"https://doi.org/10.5281/zenodo.7970649\" target=\"_blank\" rel=\"noopener\">doi.org/10.5281/zenodo.7970649</a></li>\n<li>Open-Meteo. <a href=\"https://open-meteo.com/en/docs/historical-weather-api\" target=\"_blank\" rel=\"noopener\">Historical Weather API</a>: daily precipitation for Milan, Monza and Brescia. Licence CC BY 4.0.</li>\n</ol>"
+  }
+ ],
+ "docs": [
+  {
+   "label": "One-pager",
+   "pages": [
+    {
+     "src": "docs/ciclovia/one_pager-1.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/ciclovia/Ciclovia_One_Pager.pdf"
+  },
+  {
+   "label": "Brochure",
+   "pages": [
+    {
+     "src": "docs/ciclovia/brochure-1.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/ciclovia/brochure-2.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/ciclovia/brochure-3.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/ciclovia/brochure-4.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/ciclovia/brochure-5.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/ciclovia/Ciclovia_Brochure.pdf"
+  },
+  {
+   "label": "Slides",
+   "pages": [
+    {
+     "src": "docs/ciclovia/deck-1.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-2.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-3.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-4.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-5.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-6.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-7.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-8.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-9.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-10.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-11.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-12.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-13.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-14.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-15.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-16.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-17.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-18.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-19.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-20.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/ciclovia/deck-21.webp",
+     "w": 1300,
+     "h": 731
+    }
+   ],
+   "open": "docs/ciclovia/Ciclovia_Deck.pdf"
+  },
+  {
+   "label": "Dashboard",
+   "pages": [
+    {
+     "src": "docs/ciclovia/dashboard.webp",
+     "w": 1300,
+     "h": 813
+    }
+   ],
+   "open": "docs/ciclovia/dashboard.html"
+  },
+  {
+   "label": "Power BI",
+   "pages": [
+    {
+     "src": "docs/ciclovia/power_bi_3_products.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/ciclovia/power_bi_4_rain_and_points_to_check.webp",
+     "w": 1089,
+     "h": 612
+    }
+   ],
+   "open": "docs/ciclovia/power_bi_3_products.webp"
+  }
+ ]
+}

@@ -1,0 +1,263 @@
+{
+ "folder": "project-alpivia-budget-vs-actual",
+ "workbook": "excel/Alpivia_BvA_Pack.xlsm",
+ "intro": "<p>Alpivia is a made-up IT company in Milan that does consulting, managed services and software. For 2025 it planned EBITDA of EUR 2.77m and ended the year at EUR 2.05m. In this project I explain the difference of EUR 716k. I also show how a monthly report can be prepared with one click, and released only after it has been checked.</p>",
+ "sections": [
+  {
+   "title": "From manual steps to one click",
+   "html": "<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 1\"><table>\n<thead>\n<tr>\n<th>Step</th>\n<th>By hand</th>\n<th>In the workbook</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>Load the exports</td>\n<td>Paste each file and put the columns in order</td>\n<td>The exports stay as they are, and the columns are read by name</td>\n</tr>\n<tr>\n<td>Clean the codes</td>\n<td>Correct each cost centre code</td>\n<td>One formula gives all the codes the same format</td>\n</tr>\n<tr>\n<td>Find the copies</td>\n<td>Compare the files by eye</td>\n<td>Repeated rows are marked and left out</td>\n</tr>\n<tr>\n<td>Choose the month</td>\n<td>Change the formulas on each sheet</td>\n<td>One cell on the <code>Control</code> sheet</td>\n</tr>\n<tr>\n<td>Check the totals</td>\n<td>Compare them one by one</td>\n<td>Nine checks on one sheet</td>\n</tr>\n<tr>\n<td>Release the report</td>\n<td>Print it</td>\n<td>1 click: the macro saves the PDF only if all nine checks pass, and writes a line in <code>Run_Log</code></td>\n</tr>\n</tbody></table></div>\n<p>The macro also counts the large differences that have no comment, or only a draft. The second column describes a typical manual process. It takes about four hours a month, and the workbook about 30 minutes. Both are my estimates, because I have not timed them yet.</p>"
+  },
+  {
+   "title": "What the checks changed",
+   "html": "<p>I put four errors in the source files on purpose, to test the process. The March file was saved twice, EUR 69k of recruiting fees was on an account that was not on the list, the October file had its columns in another order, and some cost centre codes were written in different ways.</p>\n<p>The first two matter most. If I leave both of them in, the report shows a gap of EUR 350k, about half of the real one.</p>\n<p>Two figures in the checks come from outside the files:</p>\n<ul>\n<li>The approved revenue budget is typed from the minutes of the board, and is not copied from the budget file. So a wrong budget file cannot pass its own check.</li>\n<li>The control totals come from the accounting system, and not from the exports. So a missing file, or one loaded twice, shows at once.</li>\n</ul>"
+  },
+  {
+   "title": "One figure, from the report to the invoices",
+   "html": "<p>The <code>Method</code> sheet follows one figure through the workbook: subcontractors in Consulting, September 2025.</p>\n<div class=\"table\" tabindex=\"0\" role=\"region\" aria-label=\"Table 2\"><table>\n<thead>\n<tr>\n<th>Question</th>\n<th>Sheet</th>\n<th>EUR</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>What did the ledger record?</td>\n<td><code>Ledger</code></td>\n<td>139,090</td>\n</tr>\n<tr>\n<td>What do the single invoices say?</td>\n<td><code>Transactions</code></td>\n<td>139,090</td>\n</tr>\n<tr>\n<td>What was the budget?</td>\n<td><code>Budget</code></td>\n<td>73,231</td>\n</tr>\n<tr>\n<td>How much over budget?</td>\n<td><code>Facts</code></td>\n<td>65,859</td>\n</tr>\n</tbody></table></div>\n<p>The same is true for all the balances: the 3,938 transactions add up to the ledger in every month, to the cent.</p>"
+  },
+  {
+   "title": "Main findings",
+   "html": "<p>The first half of the year was in line with the plan. At the end of June EBITDA was EUR 14k above budget. In July the client Northwind paused some of its projects, and it ended the year EUR 674k below plan. Of that, EUR 606k is less work and EUR 67k is the weaker dollar. All the other clients together were EUR 201k above budget.</p>\n<p>Most of the gap is in Consulting. It spent EUR 480k more than planned on subcontractors, and saved only EUR 109k in salaries by hiring late.</p>\n<p>The gap comes from the last six months. If a full year goes like the second half, it would be about EUR 1.46m. This estimate also doubles costs that may not come back, such as recruiting fees. Before the 2026 budget is approved, I would ask Northwind to confirm how much work it plans to buy.</p>"
+  },
+  {
+   "title": "Method",
+   "html": "<p>I place the actual results next to the budget, by month, account and cost centre. I convert invoices in other currencies into euro twice, at the monthly ECB rate [1] and at the budget rate. The difference is the effect of exchange rates, so it is not confused with lower sales.</p>",
+   "steps": [
+    [
+     "Ledger, budget, invoices, headcount, ECB rates"
+    ],
+    [
+     "Clean and map"
+    ],
+    [
+     "Actual next to budget"
+    ],
+    [
+     "Report, KPIs, charts"
+    ],
+    [
+     "Nine checks"
+    ],
+    [
+     "Conclusions"
+    ]
+   ]
+  },
+  {
+   "title": "Limitations",
+   "html": "<p>The Power BI report was tested in Power BI Desktop on 27 December 2026. The workbook and its macro were tested in Excel on the same day, and the macro again on 28 December, after the last changes. A second calculation in Python gives the same figures. All 15 tests in the <a href=\"https://github.com/soumyakantabera/myprojects/blob/main/project-alpivia-budget-vs-actual/tests/UAT_checklist.md\" target=\"_blank\" rel=\"noopener\">checklist</a> pass.</p>\n<p>The company and its figures are made up. I also put the business problems (Northwind, the subcontractors, the dollar) in the data on purpose, to test whether the analysis finds them. The exchange rates are real monthly averages for 2025 from the European Central Bank. The 2024 results of the companies I compare it with (Reply, Sesa, WIIT, Capgemini and Accenture) are real too, and their sources are in the <code>Peers</code> sheet.</p>"
+  },
+  {
+   "title": "References",
+   "html": "<ol>\n<li>European Central Bank. Exchange Rates (EXR): monthly averages for the US dollar, pound sterling and Swiss franc against the euro, 2025. <a href=\"https://data.ecb.europa.eu/data/datasets/EXR\" target=\"_blank\" rel=\"noopener\">ECB Data Portal</a></li>\n<li>Reply S.p.A. (2025, 13 March). <a href=\"https://www.reply.com/en/newsroom/financial-news/the-board-of-directors-approved-the-draft-financial-statements-for-the-year-2024\" target=\"_blank\" rel=\"noopener\">The Board of Directors approved the draft financial statements for the year 2024</a>. Used for the comparison in the brochure and the presentation.</li>\n</ol>"
+  }
+ ],
+ "docs": [
+  {
+   "label": "One-pager",
+   "pages": [
+    {
+     "src": "docs/alpivia/one_pager-1.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/alpivia/Alpivia_One_Pager.pdf"
+  },
+  {
+   "label": "Brochure",
+   "pages": [
+    {
+     "src": "docs/alpivia/brochure-1.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/alpivia/brochure-2.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/alpivia/brochure-3.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/alpivia/brochure-4.webp",
+     "w": 1300,
+     "h": 1838
+    },
+    {
+     "src": "docs/alpivia/brochure-5.webp",
+     "w": 1300,
+     "h": 1838
+    }
+   ],
+   "open": "docs/alpivia/Alpivia_Brochure.pdf"
+  },
+  {
+   "label": "Slides",
+   "pages": [
+    {
+     "src": "docs/alpivia/deck-1.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-2.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-3.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-4.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-5.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-6.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-7.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-8.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-9.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-10.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-11.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-12.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-13.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-14.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-15.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-16.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-17.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-18.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-19.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-20.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-21.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-22.webp",
+     "w": 1300,
+     "h": 731
+    },
+    {
+     "src": "docs/alpivia/deck-23.webp",
+     "w": 1300,
+     "h": 731
+    }
+   ],
+   "open": "docs/alpivia/Alpivia_Deck.pdf"
+  },
+  {
+   "label": "Power BI",
+   "pages": [
+    {
+     "src": "docs/alpivia/power_bi_1_summary.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/alpivia/power_bi_2_from_budget_to_actual.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/alpivia/power_bi_3_clients.webp",
+     "w": 1089,
+     "h": 612
+    },
+    {
+     "src": "docs/alpivia/power_bi_4_costs.webp",
+     "w": 1089,
+     "h": 612
+    }
+   ],
+   "open": "docs/alpivia/power_bi_1_summary.webp"
+  },
+  {
+   "label": "Excel",
+   "pages": [
+    {
+     "src": "docs/alpivia/excel_report.webp",
+     "w": 1040,
+     "h": 517
+    },
+    {
+     "src": "docs/alpivia/ledger_sheet.webp",
+     "w": 1130,
+     "h": 544
+    }
+   ],
+   "open": "https://github.com/soumyakantabera/myprojects/raw/main/project-alpivia-budget-vs-actual/excel/Alpivia_BvA_Pack.xlsm",
+   "download": true
+  }
+ ]
+}
