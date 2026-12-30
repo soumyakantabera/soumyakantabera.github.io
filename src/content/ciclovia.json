@@ -218,6 +218,16 @@
    "label": "Power BI",
    "pages": [
     {
+     "src": "docs/ciclovia/power_bi_1_summary.webp",
+     "w": 1166,
+     "h": 657
+    },
+    {
+     "src": "docs/ciclovia/power_bi_2_shops.webp",
+     "w": 1166,
+     "h": 657
+    },
+    {
      "src": "docs/ciclovia/power_bi_3_products.webp",
      "w": 1089,
      "h": 612
@@ -228,7 +238,7 @@
      "h": 612
     }
    ],
-   "open": "docs/ciclovia/power_bi_3_products.webp"
+   "open": "docs/ciclovia/power_bi_1_summary.webp"
   }
  ]
 }

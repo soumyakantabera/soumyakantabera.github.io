@@ -51,7 +51,7 @@ export const projects = [
     title: ['Sales up 5.2%,', ['but Como', ' down 4.1%']],
     lead: 'One command loads the files, cleans them and checks them, and stops if something is wrong. Each figure has one definition, for every shop and channel.',
     tools: ['python', 'sql', 'power-bi', 'html'], toolNames: ['Python', 'SQL', 'Power BI', 'HTML'],
-    live: '', reportNote: 'Two of the four pages of my report',
+    live: '',
     chart: 'Ciclovia',
     keys: [['12.97m', 'EUR net sales in 2025'], ['7', 'sales points: six shops and the web'], ['12', 'checks in every run'], ['18 of 18', 'tests passed']],
     second: 'CicloviaGrowth', secondCaption: 'Change in net sales, 2025 against 2024',

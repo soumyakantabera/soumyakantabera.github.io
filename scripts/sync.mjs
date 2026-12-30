@@ -24,7 +24,7 @@ const SOURCES = {
   }, 'excel/navaro_fpa_pack.xlsx'],
   ciclovia: ['project-ciclovia-etl-kpi', 'Ciclovia', {
     Dashboard: ['dashboard'],
-    'Power BI': ['power_bi_3_products', 'power_bi_4_rain_and_points_to_check'],
+    'Power BI': ['power_bi_1_summary', 'power_bi_2_shops', 'power_bi_3_products', 'power_bi_4_rain_and_points_to_check'],
   }],
   thesis: ['project-thesis-inventory-margins', 'Thesis', {}],
 }
@@ -110,7 +110,11 @@ for (const [slug, [folder, prefix, pictures, workbook]] of Object.entries(SOURCE
   }
   for (const [label, names] of Object.entries(pictures)) {
     const pages = []
-    for (const n of names) pages.push(await save(path.join(base, pic, `${n}.png`), slug, `${n}.webp`))
+    for (const n of names) {
+      // A picture that is not in myprojects can be in the folder pictures of this repo
+      const file = [path.join(base, pic, `${n}.png`), `pictures/${slug}/${n}.png`].find((f) => fs.existsSync(f))
+      pages.push(await save(file, slug, `${n}.webp`))
+    }
     const doc = { label, pages, open: pages[0].src }
     if (label === 'Excel') { doc.open = `https://github.com/soumyakantabera/myprojects/raw/main/${folder}/${workbook}`; doc.download = true }
     if (label === 'Dashboard') {
